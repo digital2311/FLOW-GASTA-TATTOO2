@@ -1,0 +1,493 @@
+Copy
+with open('index.html', 'w') as f:
+    f.write('''<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Consent Form | FLOW GASTA TATTOO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root{
+    --bg:#f7f7f8; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e5e7eb;
+    --brand:#111827; --accent:#e11d48; --radius:14px;
+    }
+    @media(prefers-color-scheme:dark){
+    :root{ --bg:#0b0f16; --card:#0e141d; --ink:#e5e7eb; --muted:#9aa5b1; --line:#1f2a37; --brand:#e5e7eb; }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    .container{max-width:960px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:16px}
+    .wordmark{
+    font-weight:800; line-height:1.1; letter-spacing:.5px;
+    background:linear-gradient(90deg,#e11d48 0%,#f59e0b 30%,#22c55e 60%,#3b82f6 85%);
+    -webkit-background-clip:text;background-clip:text;color:transparent; filter:saturate(1.1);
+    }
+    .sub{color:var(--muted);font-size:.95rem}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.06);margin-bottom:14px}
+    .grid{display:grid;gap:12px}
+    @media(min-width:720px){ .g-2{grid-template-columns:1fr 1fr} .g-3{grid-template-columns:1fr 1fr 1fr} }
+    label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:transparent;border-radius:12px;font-size:16px;color:var(--ink)}
+    textarea{min-height:90px;resize:vertical}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .k{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+    .k input{width:20px;height:20px;margin-top:2px}
+    .muted{color:var(--muted);font-size:.92rem}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+    @media(prefers-color-scheme:dark){ .pill{background:#172554;color:#c7d2fe;border-color:#1e3a8a}}
+    .sig{border:1.5px dashed var(--line);border-radius:12px;overflow:hidden}
+    .bar{display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--card) 80%, #0000 20%)}
+    button{appearance:none;border:0;border-radius:12px;background:var(--brand);color:#fff;padding:12px 16px;font-size:16px;cursor:pointer}
+    button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .badge{padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:.8rem}
+    .divider{height:1px;background:var(--line);margin:8px 0}
+    .footer{color:var(--muted);font-size:.85rem;margin-top:8px}
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+    .modal .box{max-width:860px;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden}
+    .modal header{padding:12px 16px;border-bottom:1px solid var(--line);margin:0}
+    .modal .content{max-height:65vh;overflow:auto;padding:14px 16px;line-height:1.55}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+    <div>
+    <div class="wordmark">FLOW GASTA TATTOO</div>
+    <div class="sub">Digital Consent Form / Formulario de Consentimiento Digital</div>
+    </div>
+    <button class="secondary" id="toggleTheme" title="Theme / Tema">Theme / Tema</button>
+    </header>
+
+    <form id="form" class="card" autocomplete="on">
+    <div class="row">
+    <span class="pill">Tattoo Consent / Consentimiento para Tatuaje • Must be 18+ / Debe ser mayor de 18</span>
+    <span class="badge">Version v1.3 / Versión v1.3</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid g-3">
+    <div>
+    <label>Date / Fecha</label>
+    <input type="date" name="date" required>
+    </div>
+    <div>
+    <label>Price / Precio</label>
+    <input type="text" name="price" inputmode="decimal" placeholder="USD 0.00">
+    </div>
+    <div>
+    <label>Artist / Artista</label>
+    <input type="text" name="artist" required>
+    </div>
+    </div>
+
+    <div class="grid g-2">
+    <div>
+    <label>Name / Nombre</label>
+    <input type="text" name="name" required autocomplete="name">
+    </div>
+    <div>
+    <label>Instagram</label>
+    <input type="text" name="instagram" placeholder="@user / @usuario">
+    </div>
+    </div>
+
+    <div class="grid g-3">
+    <div>
+    <label>Address / Dirección</label>
+    <input type="text" name="address" autocomplete="street-address">
+    </div>
+    <div>
+    <label>City / Ciudad</label>
+    <input type="text" name="city" autocomplete="address-level2">
+    </div>
+    <div>
+    <label>State / Estado</label>
+    <input type="text" name="state" autocomplete="address-level1">
+    </div>
+    </div>
+
+    <div class="grid g-3">
+    <div>
+    <label>ZIP</label>
+    <input type="text" name="zip" inputmode="numeric" autocomplete="postal-code">
+    </div>
+    <div>
+    <label>Phone / Teléfono</label>
+    <input type="tel" name="phone" inputmode="tel" autocomplete="tel">
+    </div>
+    <div>
+    <label>Date of Birth / Fecha de Nacimiento</label>
+    <input type="date" name="dob" required>
+    </div>
+    </div>
+
+    <!-- Photos / Fotos -->
+    <div class="grid">
+      <div>
+        <label>Photos (opens camera) / Fotos (abre la cámara)</label>
+        <input type="file" id="photos" name="photos" accept="image/*" capture="environment" multiple>
+        <div id="photoPreview" class="row" style="margin-top:8px"></div>
+        <div class="muted">Tip: On mobile, tapping opens the camera. You can take multiple photos. / Consejo: En móvil, al tocar se abrirá la cámara. Puedes tomar múltiples fotos.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid g-2">
+    <div>
+    <label>Body Area / Área del Cuerpo</label>
+    <input type="text" name="bodyArea" required>
+    </div>
+    <div>
+    <label>Design Description / Descripción del Diseño</label>
+    <input type="text" name="design">
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Terms: modal + required checkbox -->
+    <div class="grid">
+    <div class="k">
+    <input type="checkbox" id="ack-terms" required>
+    <label for="ack-terms">
+    I accept the <a href="#" id="openTerms">Terms and Conditions</a> / Acepto los <a href="#" id="openTerms">Términos y Condiciones</a>.
+    </label>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid">
+    <div>
+    <label>Relevant Allergies / Alergias Relevantes</label>
+    <textarea name="allergies" placeholder="Inks, metal, latex, anesthetics, antiseptics... / Tintas, metal, látex, anestésicos, antisépticos..."></textarea>
+    </div>
+    <div>
+    <label>Medications/Conditions / Medicaciones/Condiciones</label>
+    <textarea name="medical" placeholder="Blood thinners, clotting disorders, skin conditions, etc. / Anticoagulantes, trastornos de coagulación, afecciones cutáneas, etc."></textarea>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid">
+    <label>Client Signature / Firma del Cliente</label>
+    <div class="sig">
+    <div class="bar">
+    <button type="button" class="secondary" id="clearSig">Clear / Limpiar</button>
+    <span class="muted">Sign with finger or stylus • Legally binding / Firme con el dedo o stylus • Firma legalmente vinculante</span>
+    </div>
+    <canvas id="pad" width="1000" height="260" style="width:100%;height:260px;display:block;background:#fff;"></canvas>
+    </div>
+    <div class="grid g-2">
+    <div>
+    <label>Printed Name / Nombre Legible</label>
+    <input type="text" name="printedName" required>
+    </div>
+    <div>
+    <label>Signature Date and Time / Fecha y Hora de Firma</label>
+    <input type="datetime-local" name="signedAt" required>
+    </div>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="actions">
+    <button type="submit" id="save">Save (PDF + JSON) / Guardar (PDF + JSON)</button>
+    <button type="button" class="secondary" id="pdfOnly">Download PDF / Descargar PDF</button>
+    <button type="button" class="secondary" id="resetForm">New Form / Nuevo Formulario</button>
+    </div>
+    </form>
+
+    <div class="footer">
+    • Files: consent_YYYY-MM-DD_Artist_Client.pdf + .json • Multi-location / Multi-sede • Optional Drive / Drive opcional
+    </div>
+  </div>
+
+  <!-- Terms Modal / Modal de Términos -->
+  <div id="termsModal" class="modal" aria-hidden="true">
+    <div class="box">
+    <header>
+    <strong>Terms and Conditions / Términos y Condiciones</strong>
+    <button id="closeTerms" class="secondary">Close / Cerrar</button>
+    </header>
+    <div class="content">
+    <h3>English</h3>
+    <ul style="margin:0;padding-left:18px">
+    <li>If I have diabetes, epilepsy, hepatitis, hemophilia or any other communicable disease, heart condition or take medicine which thins the blood I have advised my artist.</li>
+    <li>I am not pregnant or nursing.</li>
+    <li>I am not under the influence of alcohol or drugs that will affect my thinking and decisions.</li>
+    <li>I do not have medical or skin conditions such as but not limited to: acne, scarring (Keloid) eczema, psoriasis or moles to be tattooed that may interfere with the healing.</li>
+    <li>Any allergic reaction to the pigments or processes used in my tattoo, and I agree to accept the risk that such a reaction is possible.</li>
+    <li>I acknowledge that infection is always possible as a result of not taking proper care of your tattoo. I have received aftercare instructions and I agree to follow them while my tattoo is healing. I agree that any touch-up work needed, due to my own negligence, will be done at my own expense.</li>
+    <li>I realize that variations in color selected by me and as ultimately applied to my body. I understand that everyone pigment of skin is different, everyone colors will appear different due to pigment.</li>
+    <li>I acknowledge that a tattoo is a permanent change to my appearance and that no representations have been made to me.</li>
+    <li>To my knowledge, I do not have a disability which might affect my well being as a direct or indirect result of my decision to have a tattoo.</li>
+    <li>I acknowledge I am over the age of eighteen and that I have truthfully represented to my artist.</li>
+    <li>No refund.</li>
+    </ul>
+    <h3>Español</h3>
+    <ul style="margin:0;padding-left:18px">
+    <li>Si tengo diabetes, epilepsia, hepatitis, hemofilia o cualquier otra enfermedad transmisible, condición cardíaca o tomo medicamentos que diluyen la sangre, he informado a mi artista.</li>
+    <li>No estoy embarazada ni amamantando.</li>
+    <li>No estoy bajo la influencia de alcohol o drogas que afecten mi pensamiento y decisiones.</li>
+    <li>No tengo condiciones médicas o cutáneas como, pero no limitadas a: acné, cicatrices (queloides), eczema, psoriasis o lunares a tatuar que puedan interferir con la curación.</li>
+    <li>Cualquier reacción alérgica a los pigmentos o procesos usados en mi tatuaje, y acepto el riesgo de que tal reacción sea posible.</li>
+    <li>Reconozco que la infección siempre es posible como resultado de no cuidar adecuadamente mi tatuaje. He recibido instrucciones de cuidado posterior y acepto seguirlas mientras mi tatuaje se cura. Acepto que cualquier trabajo de retoque necesario, debido a mi propia negligencia, se hará a mi propio costo.</li>
+    <li>Me doy cuenta de que hay variaciones en el color seleccionado por mí y como se aplica finalmente a mi cuerpo. Entiendo que el pigmento de la piel de cada persona es diferente, los colores aparecerán diferentes debido al pigmento.</li>
+    <li>Reconozco que un tatuaje es un cambio permanente en mi apariencia y que no se me han hecho representaciones.</li>
+    <li>Según mi conocimiento, no tengo una discapacidad que pueda afectar mi bienestar como resultado directo o indirecto de mi decisión de hacerme un tatuaje.</li>
+    <li>Reconozco que soy mayor de dieciocho años y que he representado verazmente a mi artista.</li>
+    <li>Sin reembolso.</li>
+    </ul>
+    </div>
+    </div>
+  </div>
+
+  <!-- Dependencies / Dependencias -->
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <script>
+    // Theme / Tema
+    const setTheme = (mode)=>{
+      if(mode==='light'||mode==='dark'){ document.documentElement.setAttribute('data-theme',mode); localStorage.setItem('theme',mode); }
+      else{ document.documentElement.setAttribute('data-theme','auto'); localStorage.removeItem('theme'); }
+    };
+    const saved = localStorage.getItem('theme'); if(saved) setTheme(saved);
+    document.getElementById('toggleTheme').onclick=()=>{
+      const cur = document.documentElement.getAttribute('data-theme');
+      setTheme(cur==='dark'?'light':cur==='light'?'auto':'dark');
+    };
+
+    // Signature / Firma
+    const canvas = document.getElementById('pad');
+    const resizeCanvas = ()=>{
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const w = canvas.offsetWidth;
+      canvas.width = w * ratio; canvas.height = 260 * ratio;
+      const ctx = canvas.getContext('2d'); ctx.scale(ratio, ratio); ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    };
+    window.addEventListener('resize', resizeCanvas); resizeCanvas();
+    const sig = new SignaturePad(canvas, {backgroundColor:'#fff', penColor:'#000', throttle:2});
+    document.getElementById('clearSig').onclick=()=>sig.clear();
+
+    // Terms Modal / Modal de Términos
+    const termsModal = document.getElementById('termsModal');
+    document.getElementById('openTerms').addEventListener('click',(e)=>{ e.preventDefault(); termsModal.style.display='flex'; termsModal.setAttribute('aria-hidden','false'); });
+    document.getElementById('closeTerms').addEventListener('click',()=>{ termsModal.style.display='none'; termsModal.setAttribute('aria-hidden','true'); });
+    termsModal.addEventListener('click',(e)=>{ if(e.target===termsModal){ termsModal.style.display='none'; termsModal.setAttribute('aria-hidden','true'); } });
+
+    // Data Collection / Recopilación de Datos
+    function collect(form){
+      const d = {};
+      new FormData(form).forEach((v,k)=>d[k]=v);
+      d.brand = 'FLOW GASTA TATTOO';
+      d.acceptedTerms = document.getElementById('ack-terms').checked ? 'Yes / Sí' : 'No';
+      d.signature = sig.isEmpty()?null:sig.toDataURL('image/png');
+      d.timestamp = new Date().toISOString();
+      d.version = 'v1.3';
+      d.termsEnglish = [ /* English terms as array */ ];
+      d.termsSpanish = [ /* Spanish terms as array */ ];
+      return d;
+    }
+
+    // Safe filename / Nombre de archivo seguro
+    function safe(s){ return (s||'').toString().trim().replace(/[^a-z0-9_\-]+/gi,'_'); }
+    function baseName(d){
+      const date = d.date || new Date().toISOString().slice(0,10);
+      return `${date}_${safe(d.artist)}_${safe(d.name)}`.replace(/_+/g,'_');
+    }
+    function saveBlob(name, blob, mime){
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); URL.revokeObjectURL(a.href);
+    }
+
+    // PDF Generation / Generación de PDF
+    async function makePDF(d){
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit:'pt', format:'a4' });
+      const M = 40; let y = M;
+
+      doc.setFont('helvetica','bold'); doc.setFontSize(18);
+      doc.text(d.brand, M, y); y+=22;
+      doc.setFont('helvetica','normal'); doc.setFontSize(12);
+      doc.text('Tattoo Consent Form / Formulario de Consentimiento para Tatuaje', M, y); y+=18;
+
+      doc.setFontSize(10);
+      const rows = [
+        ['Date / Fecha', d.date], ['Price / Precio', d.price], ['Artist / Artista', d.artist],
+        ['Name / Nombre', d.name], ['Instagram', d.instagram],
+        ['Address / Dirección', d.address], ['City / Ciudad', d.city], ['State / Estado', d.state],
+        ['ZIP', d.zip], ['Phone / Teléfono', d.phone], ['DOB / Fecha de Nacimiento', d.dob],
+        ['Body Area / Área del Cuerpo', d.bodyArea], ['Design / Diseño', d.design]
+      ];
+      rows.forEach(r=>{ doc.text(`${r[0]}: ${r[1]||''}`, M, y); y+=14; });
+
+      y+=6; doc.setFont('helvetica','bold'); doc.text('Acceptance of Terms and Conditions / Aceptación de Términos y Condiciones:', M, y); y+=14; doc.setFont('helvetica','normal');
+      doc.text(`I accept the Terms and Conditions / Acepto los Términos y Condiciones: ${d.acceptedTerms}`, M, y);
+      y+=18;
+
+      doc.setFont('helvetica','bold'); doc.text('General Acknowledgements / Aceptaciones Generales:', M, y); y+=14; doc.setFont('helvetica','normal');
+      const bullets = [
+        'Questions answered to satisfaction. / Preguntas respondidas a satisfacción.',
+        'Conditions/medication disclosed. / Condiciones/medicación informadas.',
+        'Not pregnant/nursing. / No embarazo/lactancia.',
+        'Not under influence of alcohol/drugs. / No bajo influencia de alcohol/drogas.',
+        'No skin conditions interfering. / Sin afecciones cutáneas que interfieran.',
+        'Allergy risk accepted. / Riesgo de alergias aceptado.',
+        'Aftercare: infection risk; touch-ups due to negligence at client cost. / Aftercare: riesgo de infección; retoques por negligencia a costo del cliente.',
+        'Color variation. / Variación de color.',
+        'Permanent; no guarantees. / Permanente; sin garantías.',
+        'No disability affecting well-being. / Sin discapacidad que afecte bienestar.',
+        'Over 18; truthful representation. / Mayor de 18; datos veraces.',
+        'No refunds. / Sin reembolsos.'
+      ];
+      bullets.forEach(b=>{ doc.circle(M+3, y-3, 2, 'F'); doc.text(b, M+12, y); y+=14;});
+
+      y+=6; doc.text(`Allergies / Alergias: ${d.allergies||''}`, M, y); y+=14;
+      doc.text(`Health/Medications / Salud/Medicaciones: ${d.medical||''}`, M, y); y+=18;
+
+      // Attached Photos / Fotos Adjuntas
+      if (Array.isArray(d.photos) && d.photos.length) {
+        y += 12; doc.setFont('helvetica','bold'); doc.text('Attached Photos / Fotos Adjuntas:', M, y); y += 12; doc.setFont('helvetica','normal');
+        const thumbW = 120, thumbH = 90; let x = M;
+        for (const dataUrl of d.photos) {
+          if (x + thumbW > 555) { x = M; y += thumbH + 10; }
+          try { doc.addImage(dataUrl, 'JPEG', x, y, thumbW, thumbH); }
+          catch(e) { try { doc.addImage(dataUrl, 'PNG', x, y, thumbW, thumbH); } catch(_) {} }
+          x += thumbW + 10;
+        }
+        y += thumbH + 10;
+      }
+
+      // Signature / Firma
+      if(d.signature){
+        doc.text(`Signed by / Firmado por: ${d.printedName||''}`, M, y); y+=14;
+        doc.text(`Signature Date / Fecha de Firma: ${d.signedAt||''}`, M, y); y+=8;
+        doc.addImage(d.signature, 'PNG', M, y, 240, 90); y+=98;
+      }
+      doc.text(`Generated / Generado: ${d.timestamp} • Version / Versión: ${d.version}`, M, y);
+
+      // Annex / Anexo
+      doc.addPage(); y = M;
+      doc.setFont('helvetica','bold'); doc.setFontSize(14);
+      doc.text('Annex: Terms and Conditions / Anexo: Términos y Condiciones', M, y); y+=16;
+      doc.setFont('helvetica','normal'); doc.setFontSize(10);
+      d.termsEnglish.forEach(t=>{ 
+        const lines = doc.splitTextToSize(`• ${t}`, 515);
+        doc.text(lines, M, y); y += lines.length*12 + 4;
+      });
+      y += 20;
+      d.termsSpanish.forEach(t=>{ 
+        const lines = doc.splitTextToSize(`• ${t}`, 515);
+        doc.text(lines, M, y); y += lines.length*12 + 4;
+      });
+
+      return doc.output('blob');
+    }
+
+    // Camera: preview and base64 / Cámara: previsualización y base64
+    (function cameraInit(){
+      const input = document.getElementById('photos');
+      const preview = document.getElementById('photoPreview');
+      if(!input || !preview) return;
+
+      input.addEventListener('change', async ()=>{
+        preview.innerHTML='';
+        const files = Array.from(input.files||[]).slice(0,12); // reasonable limit / límite razonable
+        const dataUrls = [];
+        for (const f of files) {
+          // Thumbnail / Miniatura
+          const url = URL.createObjectURL(f);
+          const img = document.createElement('img');
+          img.src = url; img.alt = f.name; img.style.width='120px'; img.style.height='90px'; img.style.objectFit='cover';
+          img.style.borderRadius='8px'; img.style.border='1px solid var(--line)'; img.style.background='#fff';
+          preview.appendChild(img);
+          // To base64 / A base64
+          const dataUrl = await fileToDataURL(f);
+          dataUrls.push(dataUrl);
+          URL.revokeObjectURL(url);
+        }
+        window.__photosDataUrls = dataUrls;
+      });
+
+      function fileToDataURL(file){
+        return new Promise((resolve, reject)=>{
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+    })();
+
+    // Actions / Acciones
+    const form = document.getElementById('form');
+
+    // Hook to include photos in collect() / Hook para incluir fotos en collect()
+    const _collect = collect;
+    function collectWithPhotos(form){
+      const d = _collect(form);
+      if (Array.isArray(window.__photosDataUrls)) d.photos = window.__photosDataUrls;
+      else d.photos = [];
+      return d;
+    }
+
+    document.getElementById('pdfOnly').onclick = async ()=>{
+      if(!form.reportValidity()){ alert('Complete required fields / Completa los campos obligatorios.'); return; }
+      if(!document.getElementById('ack-terms').checked){ alert('You must accept the Terms and Conditions / Debes aceptar los Términos y Condiciones.'); return; }
+      const d = collectWithPhotos(form);
+      const pdf = await makePDF(d);
+      saveBlob(`consent_${baseName(d)}.pdf`, pdf, 'application/pdf');
+    };
+
+    document.getElementById('resetForm').onclick = ()=>{
+      form.reset(); sig.clear();
+      window.__photosDataUrls = [];
+      document.getElementById('photoPreview').innerHTML = '';
+      const dt = new Date(); const tz = new Date(dt.getTime()-dt.getTimezoneOffset()*60000);
+      document.querySelector('input[name="signedAt"]').value = tz.toISOString().slice(0,16);
+      document.querySelector('input[name="date"]').value = tz.toISOString().slice(0,10);
+    };
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if(!form.reportValidity()){ alert('Complete required fields / Completa los campos obligatorios.'); return; }
+      if(!document.getElementById('ack-terms').checked){ alert('You must accept the Terms and Conditions / Debes aceptar los Términos y Condiciones.'); return; }
+      if(sig.isEmpty()){ alert('Client signature is missing / Falta la firma del cliente.'); return; }
+
+      const d = collectWithPhotos(form);
+      const pdf = await makePDF(d);
+      saveBlob(`consent_${baseName(d)}.pdf`, pdf, 'application/pdf');
+      const json = new Blob([JSON.stringify(d,null,2)], {type:'application/json'});
+      saveBlob(`consent_${baseName(d)}.json`, json, 'application/json');
+
+      alert('Saved: PDF + JSON / Guardado: PDF + JSON');
+
+      form.reset(); sig.clear();
+      window.__photosDataUrls = [];
+      document.getElementById('photoPreview').innerHTML = '';
+      const dt = new Date(); const tz = new Date(dt.getTime()-dt.getTimezoneOffset()*60000);
+      document.querySelector('input[name="signedAt"]').value = tz.toISOString().slice(0,16);
+      document.querySelector('input[name="date"]').value = tz.toISOString().slice(0,10);
+    });
+
+    // Defaults / Valores Predeterminados
+    (function init(){
+      const dt = new Date(); const tz = new Date(dt.getTime()-dt.getTimezoneOffset()*60000);
+      document.querySelector('input[name="date"]').value = tz.toISOString().slice(0,10);
+      document.querySelector('input[name="signedAt"]').value = tz.toISOString().slice(0,16);
+    })();
+  </script>
+</body>
+</html>''')
+print('Created index.html')
